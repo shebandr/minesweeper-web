@@ -49,7 +49,7 @@ var defuse = function(x, y){
 
 	elem = elem_cell(x, y)
 	if ((table[y][x] == 1) && (loose == 0)){
-		loose_game(x, y)}
+		lose_game(x, y)}
 	
 	if ((table[y][x] == 0) && (loose == 0) && (table_flag[y][x] == 0)){
 		
@@ -128,7 +128,7 @@ var replace = function(i, p, y){
 			stroka = stroka + table_flag[y][n]}}
 	return(stroka)}
 
-var loose_game = function(x, y) {
+var lose_game = function(x, y) {
 	console.log("проигрыш")
 	loose = 1
 	elem.style.backgroundColor = "red"
