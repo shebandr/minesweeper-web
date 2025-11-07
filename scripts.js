@@ -132,9 +132,9 @@ var loose_game = function(x, y) {
 	console.log("проигрыш")
 	loose = 1
 	elem.style.backgroundColor = "red"
-	pometka_bomb("red")}
+	paint_bombs("red")}
 	
-var pometka_bomb = function(color){
+var paint_bombs = function(color){
 	for (var yy = 0; yy <= table.length-1; yy++) {
 		for (var xx = 0; xx <= table[yy].length-2; xx++) {
 			elem = elem_cell(xx, yy)
@@ -146,7 +146,7 @@ var elem_cell = function(x, y){
 
 var win = function(){
 	if (((table.length)*(table[0].length-1))==opened + bombs){
-		pometka_bomb("blue")
+		paint_bombs("blue")
 		loose = 1}}
 
 //  сделано https://vk.com/noname_kakoyyto
