@@ -31,7 +31,7 @@ var table_generator = function(x, y){
 	for (var q = 0; q < y ; q++) {
 		table_html = table_html + "<tr class=\"s" + q + "\">"
 		for (var z = 0; z < x; z++) {
-			table_html = table_html + "<td id=\"t" + (q*10 + z) + "\" class=\"cell\" onclick=\"vskritie(" + z + "," + q + ")\" oncontextmenu=\"flag(" + z + "," + q + ")\"></td>"    }
+			table_html = table_html + "<td id=\"t" + (q*10 + z) + "\" class=\"cell\" onclick=\"defuse(" + z + "," + q + ")\" oncontextmenu=\"flag(" + z + "," + q + ")\"></td>"    }
 		table_html = table_html + "</tr>"   }
 	table_html = table_html + "</table><div id=\"numbers\">бомб:<div id=\"bombss\">" + bombs + "</div></div>"
 	document.body.innerHTML = table_html
@@ -40,16 +40,16 @@ var table_generator = function(x, y){
   	event.preventDefault();
 	}, false);}
 
-var vskritie = function(x, y){
+var defuse = function(x, y){
 	var check = 0
 	if ((opened == 0) && (table[y][x] == 1)) {
 		bombs = 0
 		table_generator(table[0].length-1, table.length)
-		vskritie(x, y)}
+		defuse(x, y)}
 
 	elem = elem_cell(x, y)
 	if ((table[y][x] == 1) && (loose == 0)){
-		loose_game(x, y)}
+		lose_game(x, y)}
 	
 	if ((table[y][x] == 0) && (loose == 0) && (table_flag[y][x] == 0)){
 		
@@ -128,13 +128,13 @@ var replace = function(i, p, y){
 			stroka = stroka + table_flag[y][n]}}
 	return(stroka)}
 
-var loose_game = function(x, y) {
+var lose_game = function(x, y) {
 	console.log("проигрыш")
 	loose = 1
 	elem.style.backgroundColor = "red"
-	pometka_bomb("red")}
+	paint_bombs("red")}
 	
-var pometka_bomb = function(color){
+var paint_bombs = function(color){
 	for (var yy = 0; yy <= table.length-1; yy++) {
 		for (var xx = 0; xx <= table[yy].length-2; xx++) {
 			elem = elem_cell(xx, yy)
@@ -146,7 +146,7 @@ var elem_cell = function(x, y){
 
 var win = function(){
 	if (((table.length)*(table[0].length-1))==opened + bombs){
-		pometka_bomb("blue")
+		paint_bombs("blue")
 		loose = 1}}
 
 //  сделано https://vk.com/noname_kakoyyto
